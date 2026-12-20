@@ -80,6 +80,8 @@ claude --agent developer
 
 > **ポイント**: 重い判断（advisor）と、回数の多い軽いレビュー（code-reviewer）を分けるのがコツです。全体を見る高いモデルの出番を「相談」と「区切り」に絞ることで、利用量を抑えつつ判断の質を保てます。
 
+> **注意**: ここでの advisor は、`.claude/agents/advisor.md` に置く自分のサブエージェントです。Claude Code 公式の `/advisor`（メインのモデルが別の強いモデルに自動で相談する機能）とは別物です。公式の `/advisor` は非推奨になり、2027年1月に停止されます（[公式ドキュメント](https://code.claude.com/docs/en/advisor)）。このガイドの advisor は、その影響を受けません。
+
 > **ポイント**: `developer` のdescriptionにはプロジェクトの技術スタックを具体的に書いてください。例えば「React + Express + SQLiteで実装する」のように。各テンプレートの全文は [kickstart スキル](skills/kickstart/SKILL.md) の A6 にあります。
 
 ### advisor に Fable を使う

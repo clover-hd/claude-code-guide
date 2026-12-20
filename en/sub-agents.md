@@ -80,6 +80,8 @@ These four create the "consult → implement → verify → review" cycle. Perfe
 
 > **Key Point**: The trick is to separate heavy judgment (advisor) from frequent, light review (code-reviewer). By limiting the expensive, big-picture model to "consultations" and "milestones", you keep usage down while maintaining the quality of decisions.
 
+> **Note**: The advisor here is your own sub-agent in `.claude/agents/advisor.md`. It is not Claude Code's official `/advisor` (a feature where the main model automatically consults another, stronger model). The official `/advisor` is deprecated and turns off in January 2027 ([official docs](https://code.claude.com/docs/en/advisor)). This guide's advisor is not affected.
+
 > **Key Point**: Write specific tech stack names in `developer`'s description. For example, "implements with React + Express + SQLite." Full templates for each agent are in A6 of the [kickstart skill](skills/kickstart/SKILL.md).
 
 ### Using Fable for the advisor

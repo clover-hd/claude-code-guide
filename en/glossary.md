@@ -31,7 +31,7 @@ Explanation of terms used in this guide.
 | **manual mode** | — | The mode that asks for confirmation on every edit and command. The setting value is `default` |
 | **Plan Mode** | "Plan Mode" | Exploration and design mode. Runs commands for investigating but doesn't edit source. Approving the plan moves on to implementation. Enter with `/plan` or `Shift+Tab` |
 | **Auto-Accept** | "Auto-Accept" | Mode that automatically approves file edits and common file-operation commands (`mkdir`, `mv`, `rm`, etc.; only inside the working directory). Other commands still require confirmation. Toggle with `Shift+Tab` |
-| **advisor** | "Advisor" | The harness's consultant sub-agent. Consulted on judgments that shape direction, and does whole-project reviews at milestones. Writes no code |
+| **advisor** | "Advisor" | The harness's consultant sub-agent. Consulted on judgments that shape direction, and does whole-project reviews at milestones. Writes no code. Not the same as Claude Code's official `/advisor` (turned off in January 2027) |
 | **milestone review** | — | Having the advisor review the whole set of changes since the last review once a cohesive group of features is done. Request with `/ask-advisor milestone review` |
 | **docs/_wip/** | — | Where detailed designs live during implementation. When implementation is done, move what's worth keeping to docs/ and delete the rest |
 | **docs/decisions/** | — | Where "why we decided that" is kept, one decision per file. Write what was decided, the rejected alternatives, and the conditions for revisiting |

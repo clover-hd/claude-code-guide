@@ -188,9 +188,9 @@ Say "OK" and move forward.
 
 ### Step 6 (A6): Create Sub-agents
 
-Claude creates an agent team matching the base spec.
+Claude creates sub-agents matching the base spec.
 
-For this project, you'll likely get a team like:
+For this project, you'll likely get a setup like:
 
 | Agent | Role |
 |-------|------|
@@ -556,193 +556,12 @@ Reset context, then pick the next task with `/task`. Add any "worth doing" items
 
 ---
 
-## Advanced: Parallel Development with Agent Teams
-
-> **This is an experimental feature.** We recommend completing the MVP with the sub-agent method described above first.
-
-### What This Is, in a Sentence
-
-**One PC, one terminal — AI forms a team, communicates with each other, and develops in parallel.**
-
-The same teamwork humans do happens on your single PC.
-
-### Contrast with Human Teamwork
-
-```
-Human teamwork                    AI agent team
-─────────────────────────         ─────────────────────────
-PM assigns tasks via Slack        → Leader assigns via task list
-Backend developer implements      → backend session implements
-Frontend developer implements in parallel → frontend session implements in parallel
-Code review when done              → reviewer reviews and points out issues
-QA tests                           → qa writes and runs tests
-Slack: "Ready to merge?"           → Message: "Implemented, review please"
-Everyone works on same git repo    → Everyone works on same git repo
-```
-
-The difference: **this all happens in one terminal in minutes to tens of minutes.**
-
-### Setup
-
-Add to `~/.claude/settings.json` (if not already set):
-
-```json
-{
-  "env": {
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
-  }
-}
-```
-
-### Demo: Second Cycle Parallel Development with Team
-
-Example of doing the second cycle (weather display) with the team, starting from where the first cycle (spot CRUD) is done.
-
-#### 1. Instruct the Leader
-
-```
-> I want to parallelize the second cycle's "weather display" with the team.
-  Based on the detailed design in docs/_wip/feature-weather.md,
-  form these teams and proceed in parallel:
-
-  - backend: Open-Meteo API integration + caching
-  - frontend: Weather forecast card UI
-  - qa: Test creation
-```
-
-#### 2. Leader Forms Team and Starts
-
-The leader auto-forms the team and assigns tasks. The following happens **simultaneously before your eyes:**
-
-```
-┌─────────────────────────────────────────────────────────┐
-│ Leader                                                   │
-│ > Forming team. Creating task list...                   │
-│ > Launched backend, frontend, qa                        │
-└─────────────────────────────────────────────────────────┘
-     │
-     ├── backend launches
-     │   "Implementing Open-Meteo API client...
-     │    Creating src/services/weather-api.ts"
-     │
-     ├── frontend launches
-     │   "Implementing weather forecast card...
-     │    Creating src/components/WeatherCard.tsx"
-     │
-     └── qa launches
-         "Considering test strategy...
-          Inventorying test cases"
-```
-
-#### 3. Team Members Communicate
-
-```
-backend → Leader:
-  "API integration and caching complete.
-   Weather data type: WeatherForecast { ... }"
-
-Leader → frontend:
-  "Backend API is ready.
-   Refer to the WeatherForecast type and finish the UI"
-
-frontend → Leader:
-  "Weather card implementation complete.
-   Weather icons and responsive design included"
-
-Leader → qa:
-  "Backend and frontend implementation complete. Write tests."
-
-qa → Leader:
-  "All tests created. 12/12 passing.
-   API error fallback covered"
-```
-
-#### 4. Leader Integrates and Commits
-
-Once all members complete, leader integrates and commits:
-
-```
-Leader:
-  "All members complete.
-   - API integration + caching ✓
-   - Weather card UI ✓
-   - Tests 12/12 pass ✓
-   Committing now."
-```
-
-#### 5. Terminal View
-
-Use `Shift + ↓` to switch between team members and see **in real-time what each is doing**.
-
-```
-┌─ Leader ──────────────────────────────────────────┐
-│ Task progress:                                    │
-│ ✓ backend: API integration complete              │
-│ ● frontend: UI implementation... (80%)            │
-│ ✓ qa: test creation complete                     │
-│                                                   │
-│ [Shift+↓ to switch to other members]              │
-└───────────────────────────────────────────────────┘
-```
-
-### More Boldly: Parallelize All 4 MVP Features
-
-Once comfortable, you can let the team handle the entire MVP:
-
-```
-> Based on the 4 detailed designs in docs/_wip/,
-  parallelize development of all MVP features.
-
-  Team composition:
-  - backend: Spot CRUD + weather API integration + recommendation logic
-  - frontend-spots: Spot management UI
-  - frontend-weather: Weather card + weekly graph
-  - frontend-recommend: Recommended spots UI
-  - qa: tests for each feature (sequential as members complete)
-
-  Once backend finishes, share with frontend members.
-  Once all done, qa tests everything, then commit together.
-```
-
-**What takes a human team days happens in tens of minutes before your eyes** — this is the impact of agent teams.
-
-### Cautions
-
-| Item | Details |
-|------|---------|
-| **Token consumption** | Uses context per member. 3-person team ≈ 3 session costs |
-| **Experimental** | Unexpected errors or member stalling can happen |
-| **Detailed designs are essential** | Team members read the detailed designs in `docs/_wip/`. Ambiguous designs → scattered implementations |
-| **Conflicts** | Multiple members touching same file → git conflicts. Keep responsibilities clear |
-| **Start small** | Don't jump to all features. Try 2-3 people on 1 feature first |
-| **Runs outside the harness flow** | Members work in parallel in the same working tree, and the leader commits everything together. The developer flow of "go through qa-engineer and code-reviewer before committing" and "split working trees with `git worktree` when running in parallel" does not apply. The commit guard still works, but ask the leader to confirm tests and review |
-
-### Choosing Between Sub-agent and Team Methods
-
-```
-Sub-agent method (called with @agent-xxx)
-  → "Pair programming" style: instruct one by one
-  → Stable, low cost
-  → Start here
-
-Agent teams
-  → "Team development" style: multiple people at once
-  → Parallel and fast, but costly and experimental stage
-  → Level up after getting comfortable with sub-agents
-```
-
----
-
 ## Summary
 
 ```
 Phase A (/kickstart) builds foundation              → About 1-2 sessions
 Phase B implements features one by one              → 1 feature = 1 cycle
-  ├─ Sub-agent method (basic)                       → Instruct one by one
-  └─ Agent team method (advanced)                   → AI team develops in parallel
 4 features complete → MVP done                      → Days to ~1 week
 ```
 
 The key is "don't try to build everything at once." Verify working features after each cycle.
-
-Agent teams give a glimpse of the future of development. Master the sub-agent basics first, then explore the world of team development.

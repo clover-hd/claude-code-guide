@@ -68,7 +68,6 @@ Most Claude Code resources are either reference docs, scattered tips, or collect
 ### More
 | Section | Covers |
 |---------|--------|
-| [Agent Team Quick Demo](en/examples/team-demo-quick.md) | 10-minute demo of parallel AI team development |
 | [Troubleshooting / FAQ](en/troubleshooting.md) | Rate limits, hallucinations, repetitive errors |
 | [Glossary](en/glossary.md) | Context window, tokens, hallucination, and other key terms |
 
